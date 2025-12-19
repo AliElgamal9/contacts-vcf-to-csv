@@ -22,7 +22,7 @@ This project is intentionally small and dependency-free (standard library only).
 
 ---
 
-## Requirements
+## Requirements for Debugging
 
 - Python **3.9+** recommended (works on most Python 3 versions).
 - No external dependencies.
@@ -42,7 +42,41 @@ cd contacts-vcf-to-csv
 
 ## Usage
 
-### 1) Convert a VCF file to CSV
+### Using the Windows `.exe`
+If you downloaded or built the standalone executable (`vcf_to_csv.exe`), you can run it without installing Python.
+
+#### 1) Open Command Prompt in the EXE folder
+- Go to the folder that contains `vcf_to_csv.exe`
+- In the address bar, type `cmd` and press **Enter**
+  - This opens Command Prompt already pointing to that folder
+
+#### 2) Run the converter
+
+**Basic usage**
+```bat
+vcf_to_csv.exe input.vcf output.csv
+```
+
+**Output file is optional (defaults to `contacts_result.csv`)**
+```bat
+vcf_to_csv.exe input.vcf
+```
+
+**No arguments (defaults to `contacts.vcf` → `contacts_result.csv`)**
+```bat
+vcf_to_csv.exe
+```
+
+### 3) Example
+```bat
+vcf_to_csv.exe contacts.vcf contacts_result.csv
+```
+
+After it finishes, you will find the CSV file in the same folder (unless you provided a different output path).
+
+---
+
+### Using Python
 
 ```bash
 python vcf_to_csv.py input.vcf output.csv
@@ -170,9 +204,3 @@ Contributions are welcome:
 - Better vCard compliance while keeping the tool lightweight
 - More export columns (optional, behind flags)
 - Tests with sample `.vcf` files (redacted)
-
----
-
-## License
-
-Add a license that fits your needs (MIT is common for small utilities). If you haven’t chosen one yet, consider adding an `LICENSE` file.
